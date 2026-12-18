@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: asia-campus-used-books
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: asia-books-data
+      mountPath: /data
+      sizeGB: 1
