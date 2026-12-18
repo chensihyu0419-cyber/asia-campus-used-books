@@ -109,7 +109,7 @@ def me(user: User=Depends(current_user)):
     return {"id":user.id,"username":user.username,"email":user.email}
 
 @app.get("/api/books")
-def books(q: str="", status: str="available", session: Session=Depends(db)):
+def books(q: str="", status: str="all", session: Session=Depends(db)):
     stmt=select(Book).order_by(Book.created_at.desc())
     if status in ("available","sold"): stmt=stmt.where(Book.status==status)
     if q.strip(): stmt=stmt.where(Book.title.contains(q.strip()) | Book.author.contains(q.strip()))
